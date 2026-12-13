@@ -1,0 +1,14 @@
+const router = require("express").Router();
+const { protect, authorize } = require("../middleware/auth");
+const admin = require("../controllers/adminController");
+router.use(protect, authorize("admin"));
+router.get("/dashboard", admin.dashboard);
+router.get("/users", admin.listUsers);
+router.post("/users", admin.createUser);
+router.patch("/users/:id/status", admin.setUserStatus);
+router.delete("/users/:id", admin.deleteUser);
+router.get("/categories", admin.listCategories);
+router.post("/categories", admin.createCategory);
+router.put("/categories/:id", admin.updateCategory);
+router.delete("/categories/:id", admin.deleteCategory);
+module.exports = router;

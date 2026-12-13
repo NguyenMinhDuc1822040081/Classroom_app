@@ -1,0 +1,11 @@
+import { useEffect, useState } from "react";
+import { Users, BookOpen } from "lucide-react";
+import api from "../api";
+import Notice from "../components/Notice";
+export default function Students() {
+  const [courses, setCourses] = useState([]); const [courseId, setCourseId] = useState("");
+  const [course, setCourse] = useState(null); const [enrollments, setEnrollments] = useState([]); const [error, setError] = useState("");
+  useEffect(() => { api.get("/courses").then(({ data }) => { const list = data.courses || []; setCourses(list); if (list.length) setCourseId(list[0]._id); }).catch(err => setError(err.response?.data?.message || "Không tải được khóa học.")); }, []);
+  useEffect(() => { if (!courseId) { setEnrollments([]); return; } api.get(`/courses/${courseId}/students`).then(({ data }) => { setCourse(data.course); setEnrollments(data.enrollments || []); setError(""); }).catch(err => setError(err.response?.data?.message || "Không tải được danh sách sinh viên.")); }, [courseId]);
+  return <><div className="page-title"><div><span className="eyebrow">CLASS ROSTER</span><h1>Sinh viên theo khóa học</h1><p>Xem những sinh viên đã ghi danh vào khóa học do bạn tạo.</p></div></div><Notice message={error}/><section className="section-card"><label>Chọn khóa học<select value={courseId} onChange={e => setCourseId(e.target.value)}><option value="">-- Chọn khóa học --</option>{courses.map(item => <option key={item._id} value={item._id}>{item.title}</option>)}</select></label><div className="section-heading" style={{ marginTop: 22 }}><div><h2>{course?.title || "Danh sách ghi danh"}</h2><p>{enrollments.length} lượt ghi danh</p></div><Users/></div><div className="table-wrap"><table><thead><tr><th>Sinh viên</th><th>Email</th><th>Tiến độ</th><th>Trạng thái</th><th>Ngày ghi danh</th></tr></thead><tbody>{enrollments.map(row => <tr key={row._id}><td>{row.student?.name || "Tài khoản đã xóa"}</td><td>{row.student?.email || "—"}</td><td>{row.progress}%</td><td>{row.status === "completed" ? "Hoàn thành" : "Đang học"}</td><td>{new Date(row.createdAt).toLocaleDateString("vi-VN")}</td></tr>)}</tbody></table></div>{courseId && !enrollments.length && <div className="empty"><BookOpen/><b>Chưa có sinh viên ghi danh</b><p>Sinh viên sẽ xuất hiện tại đây sau khi đăng ký khóa học đã xuất bản.</p></div>}</section></>;
+}

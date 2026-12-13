@@ -1,0 +1,12 @@
+const router = require("express").Router();
+const { protect, authorize } = require("../middleware/auth");
+const c = require("../controllers/courseController");
+router.use(protect);
+router.get("/categories", c.listCategories);
+router.get("/", c.listCourses);
+router.get("/:id/students", authorize("teacher", "admin"), c.courseStudents);
+router.get("/:id", c.getCourse);
+router.post("/", authorize("teacher"), c.createCourse);
+router.put("/:id", authorize("teacher", "admin"), c.updateCourse);
+router.delete("/:id", authorize("teacher", "admin"), c.deleteCourse);
+module.exports = router;
