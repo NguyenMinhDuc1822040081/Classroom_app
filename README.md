@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ClassRoom – Online Classroom (MERN)
 
 Ứng dụng học trực tuyến với 3 vai trò: Admin, Teacher và Student.
@@ -109,3 +110,6 @@ Lệnh tạo ba khóa học mẫu đã xuất bản và bài tập tương ứng
 - `fileUrl` hiện là đường dẫn URL, chưa phải upload file nhị phân lên máy chủ. Muốn upload PDF trực tiếp cần tích hợp Cloudinary/S3 hoặc Multer và storage phù hợp.
 - Không đưa file `.env`, `node_modules` hoặc thông tin bí mật lên GitHub.
 - Trước khi triển khai Internet cần HTTPS, xác minh email, quên mật khẩu, upload an toàn, audit log và kiểm thử bảo mật.
+=======
+# Classroom_app
+>>>>>>> 09e8b208a36e1904350456d28cb77c087f60fc22
